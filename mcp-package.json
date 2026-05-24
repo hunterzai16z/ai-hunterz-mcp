@@ -1,0 +1,22 @@
+{
+  "name": "ai-hunterz-mcp",
+  "version": "1.0.0",
+  "description": "AI HUNTERZ MCP Server — 9 crypto intelligence tools for Claude, Cursor, Windsurf",
+  "type": "module",
+  "bin": {
+    "ai-hunterz-mcp": "./mcp-server.js"
+  },
+  "scripts": {
+    "start": "npx ts-node --esm mcp-server.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0"
+  }
+}
