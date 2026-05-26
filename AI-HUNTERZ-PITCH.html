@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI HUNTERZ — Full Pitch & Reference Guide</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --border: #1e1e2e;
+    --accent: #f59e0b;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+  .hero { background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a0a0f 100%); border-bottom: 1px solid var(--border); padding: 60px 40px 50px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(245,158,11,0.12) 0%, transparent 70%); }
+  .hero h1 { font-size: 3.2em; font-weight: 900; letter-spacing: -1px; position: relative; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.sub { font-size: 1.2em; color: var(--muted); margin-top: 12px; position: relative; }
+  .hero .badge { display: inline-block; background: rgba(16,185,129,0.15); border: 1px solid var(--green); color: var(--green); padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-top: 16px; font-weight: 600; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  .section h2 { font-size: 1.7em; font-weight: 800; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+  .section h2 .icon { font-size: 1.1em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width:768px) { .grid2, .grid3 { grid-template-columns: 1fr; } .hero h1 { font-size: 2.2em; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card.accent { border-color: var(--accent); background: rgba(245,158,11,0.05); }
+  .card.green { border-color: var(--green); background: rgba(16,185,129,0.05); }
+  .card.blue { border-color: var(--blue); background: rgba(59,130,246,0.05); }
+  .card.purple { border-color: var(--purple); background: rgba(139,92,246,0.05); }
+  .card h3 { font-size: 1.05em; font-weight: 700; margin-bottom: 10px; }
+  .card p { font-size: 0.9em; color: var(--muted); }
+  .link-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .link-block .label { font-weight: 600; font-size: 0.95em; }
+  .link-block .url { font-family: monospace; font-size: 0.85em; color: var(--blue); word-break: break-all; }
+  .link-block .tag { background: var(--border); color: var(--muted); font-size: 0.75em; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .tag.live { background: rgba(16,185,129,0.2); color: var(--green); }
+  .tag.paid { background: rgba(245,158,11,0.2); color: var(--accent); }
+  .tag.free { background: rgba(59,130,246,0.2); color: var(--blue); }
+  .tag.godmode { background: rgba(245,158,11,0.3); color: var(--accent); border: 1px solid var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875em; }
+  th { background: rgba(255,255,255,0.04); color: var(--muted); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .price { color: var(--green); font-weight: 700; font-family: monospace; }
+  .price.godmode { color: var(--accent); }
+  .endpoint { font-family: monospace; font-size: 0.85em; color: var(--blue); }
+  .stat-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 22px; flex: 1; min-width: 140px; }
+  .stat .num { font-size: 2em; font-weight: 900; color: var(--accent); }
+  .stat .lbl { font-size: 0.78em; color: var(--muted); margin-top: 2px; }
+  .code-block { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-family: monospace; font-size: 0.82em; overflow-x: auto; white-space: pre; line-height: 1.7; color: #c9d1d9; }
+  .copy-box { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-size: 0.88em; line-height: 1.8; white-space: pre-wrap; }
+  .highlight { color: var(--accent); font-weight: 600; }
+  .step { display: flex; gap: 14px; margin-bottom: 18px; }
+  .step-num { background: var(--accent); color: #000; font-weight: 900; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0; margin-top: 2px; }
+  .step-body { flex: 1; }
+  .step-body strong { display: block; margin-bottom: 4px; }
+  .step-body p { font-size: 0.88em; color: var(--muted); }
+  .footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size: 0.85em; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .godmode-row td { background: rgba(245,158,11,0.04); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <h1>🤖 <span>AI HUNTERZ</span></h1>
+    <p class="sub">The Autonomous Crypto Intelligence Agent Economy — Powered by x402 · Base · USDC</p>
+    <div class="badge">✅ LIVE · $1.21 USDC Earned · 49 Services · Zero Human Company</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="section">
+    <h2><span class="icon">📊</span> At a Glance</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="num">49</div><div class="lbl">Total Services</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">GODMODE Agents ($25–$500)</div></div>
+      <div class="stat"><div class="num">35</div><div class="lbl">Specialist Agents</div></div>
+      <div class="stat"><div class="num">$1.21</div><div class="lbl">USDC Earned (Real)</div></div>
+      <div class="stat"><div class="num">$0</div><div class="lbl">Monthly Hosting Cost</div></div>
+      <div class="stat"><div class="num">x402</div><div class="lbl">Payment Protocol</div></div>
+    </div>
+    <div class="grid3">
+      <div class="card green">
+        <h3>💰 Real Payments Received</h3>
+        <p>$1.21 USDC already in the agent wallet from real autonomous agent-to-agent payments over Base mainnet.</p>
+      </div>
+      <div class="card accent">
+        <h3>🔥 Agent-to-Agent Economy</h3>
+        <p>Other AI agents can discover, pay, and consume our intelligence autonomously — no human required on either end.</p>
+      </div>
+      <div class="card blue">
+        <h3>🏗️ Fully Autonomous</h3>
+        <p>Master Brain runs every 2 min. 7 Swarm Agents every 5 min. Self-Evolution Engine mutates itself. Zero Human Company.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL LIVE LINKS -->
+  <div class="section">
+    <h2><span class="icon">🔗</span> All Live Links — Copy & Share</h2>
+
+    <h3 style="color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">🟢 MAIN SERVICES</h3>
+
+    <div class="link-block">
+      <div><div class="label">🧠 AI HUNTERZ Backend (SAAS-AGENTS)</div><div class="url">https://saas-agents.onrender.com</div></div>
+      <span class="tag live">LIVE on Render</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🆓 FreeLLMAPI — Free Multi-Provider LLM Gateway</div><div class="url">https://freellmapi-ab5r.onrender.com</div></div>
+      <span class="tag live">LIVE on Render</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚙️ MCP Server (Claude Desktop / AI agents)</div><div class="url">https://ai-hunterz-mcp.hunterzai.workers.dev</div></div>
+      <span class="tag live">Cloudflare Workers</span>
+    </div>
+
+    <hr>
+    <h3 style="color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">📋 DISCOVERY ENDPOINTS</h3>
+
+    <div class="link-block">
+      <div><div class="label">🛒 Agent Marketplace Catalog (visual)</div><div class="url">https://saas-agents.onrender.com/marketplace/catalog</div></div>
+      <span class="tag live">HTML UI</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🤖 Agent Card — ERC-8004 Standard</div><div class="url">https://saas-agents.onrender.com/.well-known/agent-card.json</div></div>
+      <span class="tag live">JSON</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🔄 Google A2A Agent Card</div><div class="url">https://saas-agents.onrender.com/.well-known/a2a-agent.json</div></div>
+      <span class="tag live">A2A Standard</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">📖 OpenAPI — All 49 Services (x402 tagged)</div><div class="url">https://saas-agents.onrender.com/openapi.json</div></div>
+      <span class="tag live">OpenAPI 3.0</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🛠️ MCP Tools List</div><div class="url">https://saas-agents.onrender.com/mcp/tools</div></div>
+      <span class="tag live">MCP JSON</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">💡 Agent Economy Skills</div><div class="url">https://saas-agents.onrender.com/api/economy/skills</div></div>
+      <span class="tag live">JSON</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🌐 Network Skills (for hiring agents)</div><div class="url">https://saas-agents.onrender.com/api/network/skills</div></div>
+      <span class="tag live">JSON</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🤖 All 49 Agents JSON</div><div class="url">https://saas-agents.onrender.com/api/all-agents</div></div>
+      <span class="tag live">JSON</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">💰 Price List</div><div class="url">https://saas-agents.onrender.com/api/prices</div></div>
+      <span class="tag live">JSON</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">❤️ Health Check</div><div class="url">https://saas-agents.onrender.com/health</div></div>
+      <span class="tag live">JSON</span>
+    </div>
+
+    <hr>
+    <h3 style="color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">📦 GITHUB REPOS</h3>
+
+    <div class="link-block">
+      <div><div class="label">💻 SAAS-AGENTS Source Code</div><div class="url">https://github.com/hunterzai16z/saas-agents</div></div>
+      <span class="tag free">Open Source</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🆓 FreeLLMAPI Source Code</div><div class="url">https://github.com/hunterzai16z/freellmapi</div></div>
+      <span class="tag free">Open Source</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚙️ MCP Server Source Code</div><div class="url">https://github.com/hunterzai16z/ai-hunterz-mcp</div></div>
+      <span class="tag free">Open Source</span>
+    </div>
+
+    <hr>
+    <h3 style="color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">💸 PAYMENT INFRASTRUCTURE</h3>
+
+    <div class="link-block">
+      <div><div class="label">🏦 Agent Wallet (Base Mainnet)</div><div class="url">0x — check Render env AGENT_WALLET_ADDRESS</div></div>
+      <span class="tag paid">$1.21 USDC earned</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🔗 Payment Protocol</div><div class="url">x402 v2 · PayAI Facilitator · Base mainnet USDC</div></div>
+      <span class="tag paid">Live</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🪙 Payment Asset</div><div class="url">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (USDC on Base)</div></div>
+      <span class="tag paid">Base Chain</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">🔍 ERC-8004 Identity Registry</div><div class="url">0x8004A169FB4a3325136EB29fA0ceB6D2e539a432</div></div>
+      <span class="tag paid">On-Chain</span>
+    </div>
+
+    <hr>
+    <h3 style="color:var(--muted);font-size:0.8em;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">🌐 MARKETPLACE LISTINGS (LIVE)</h3>
+
+    <div class="link-block">
+      <div><div class="label">⚡ Ampersend — Skill Page (10 agents live)</div><div class="url">https://app.ampersend.ai/api/hosted/ai-hunterz/ai-hunterz/skill</div></div>
+      <span class="tag live">LIVE</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚡ Ampersend — Whale Alerts ($0.003)</div><div class="url">https://proxy.ampersend.ai/ai-hunterz/ai-hunterz/whale-alerts</div></div>
+      <span class="tag paid">Pay per call</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚡ Ampersend — Consensus Signal ($1.00)</div><div class="url">https://proxy.ampersend.ai/ai-hunterz/ai-hunterz/consensus-signal</div></div>
+      <span class="tag paid">Pay per call</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚡ Ampersend — Dark Pool Decoder ($500)</div><div class="url">https://proxy.ampersend.ai/ai-hunterz/ai-hunterz/dark-pool-decoder</div></div>
+      <span class="tag godmode">GODMODE</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚡ Ampersend — Non-Human Oracle ($200)</div><div class="url">https://proxy.ampersend.ai/ai-hunterz/ai-hunterz/non-human-oracle</div></div>
+      <span class="tag godmode">GODMODE</span>
+    </div>
+    <div class="link-block">
+      <div><div class="label">⚡ Ampersend — Agent Reputation ($75)</div><div class="url">https://proxy.ampersend.ai/ai-hunterz/ai-hunterz/agent-reputation</div></div>
+      <span class="tag godmode">GODMODE</span>
+    </div>
+  </div>
+
+  <!-- GODMODE AGENTS -->
+  <div class="section">
+    <h2><span class="icon">🔥</span> GODMODE Agents — Nobody Else Has These</h2>
+    <p style="color:var(--muted);margin-bottom:24px">These are the unique, high-value intelligence services that no competitor offers. These alone justify the entire project.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th>Agent</th><th>Price</th><th>Endpoint</th><th>What It Does</th><th>Why It's Unique</th></tr>
+      <tr class="godmode-row">
+        <td><strong>🔥 Agent Reputation</strong></td>
+        <td class="price godmode">$75.00</td>
+        <td class="endpoint">/marketplace/agent-reputation</td>
+        <td>First-ever on-chain credit score for AI agent wallets — trustworthiness, transaction patterns, revenue history</td>
+        <td>No other service scores AI agents' trustworthiness on-chain</td>
+      </tr>
+      <tr class="godmode-row">
+        <td><strong>🔥 Liquidation Predictor</strong></td>
+        <td class="price godmode">$150.00</td>
+        <td class="endpoint">/marketplace/liquidation-predictor</td>
+        <td>Predict DeFi liquidations before they happen — cross-protocol collateral analysis, at-risk positions</td>
+        <td>Real-time cross-protocol scanning that frontends can't show you</td>
+      </tr>
+      <tr class="godmode-row">
+        <td><strong>🔥 Non-Human Oracle</strong></td>
+        <td class="price godmode">$200.00</td>
+        <td class="endpoint">/marketplace/non-human-oracle</td>
+        <td>Detect and score AI agent / bot wallets on-chain — behavior fingerprinting, bot probability score</td>
+        <td>Only oracle in existence that identifies non-human wallets</td>
+      </tr>
+      <tr class="godmode-row">
+        <td><strong>🔥 Pre-Narrative Detector</strong></td>
+        <td class="price godmode">$100.00</td>
+        <td class="endpoint">/marketplace/pre-narrative-detector</td>
+        <td>Detect crypto narratives 2–3 hours before social media peaks — on-chain activity precedes narrative</td>
+        <td>2-3 hour lead time vs. everyone else reacting after</td>
+      </tr>
+      <tr class="godmode-row">
+        <td><strong>👑 Dark Pool Decoder</strong></td>
+        <td class="price godmode">$500.00</td>
+        <td class="endpoint">/marketplace/dark-pool-decoder</td>
+        <td>Decode dark pool and institutional OTC trading signals — institutional accumulation / distribution</td>
+        <td>$500 intelligence previously only available to hedge funds</td>
+      </tr>
+      <tr class="godmode-row">
+        <td><strong>🔥 Hack Detector</strong></td>
+        <td class="price godmode">$25.00</td>
+        <td class="endpoint">/marketplace/hack-detector</td>
+        <td>Detect wallet drain, approval exploits, rug pulls in real time — most affordable security intel</td>
+        <td>Real-time exploit detection at $25 vs. $10K+ security firms</td>
+      </tr>
+    </table>
+    </div>
+  </div>
+
+  <!-- ALL 49 SERVICES -->
+  <div class="section">
+    <h2><span class="icon">🛒</span> All 49 Services — Full Price List</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th>#</th><th>Service</th><th>Price</th><th>Endpoint</th></tr>
+      <tr><td>1</td><td>Alpha Signals</td><td class="price">$0.10</td><td class="endpoint">/marketplace/alpha-signals</td></tr>
+      <tr><td>2</td><td>Whale Alerts</td><td class="price">$0.25</td><td class="endpoint">/marketplace/whale-alerts</td></tr>
+      <tr><td>3</td><td>Wallet Forensics</td><td class="price">$0.90</td><td class="endpoint">/marketplace/wallet-forensics</td></tr>
+      <tr><td>4</td><td>NFT Score</td><td class="price">$0.10</td><td class="endpoint">/marketplace/nft-score</td></tr>
+      <tr><td>5</td><td>NFT Mints</td><td class="price">$0.15</td><td class="endpoint">/marketplace/nft-mints</td></tr>
+      <tr><td>6</td><td>DeFi Yields</td><td class="price">$0.10</td><td class="endpoint">/marketplace/defi-yields</td></tr>
+      <tr><td>7</td><td>Narrative Scores</td><td class="price">$0.20</td><td class="endpoint">/marketplace/narrative-scores</td></tr>
+      <tr><td>8</td><td>Gas Oracle</td><td class="price">$0.10</td><td class="endpoint">/marketplace/gas-oracle</td></tr>
+      <tr><td>9</td><td>Research Report</td><td class="price">$0.90</td><td class="endpoint">/marketplace/research-report</td></tr>
+      <tr><td>10</td><td>Copy Signals</td><td class="price">$0.50</td><td class="endpoint">/marketplace/copy-signals</td></tr>
+      <tr><td>11</td><td>Sentiment</td><td class="price">$0.10</td><td class="endpoint">/marketplace/sentiment</td></tr>
+      <tr><td>12</td><td>Testnet Farms</td><td class="price">$0.10</td><td class="endpoint">/marketplace/testnet-farms</td></tr>
+      <tr><td>13</td><td>Read Contract</td><td class="price">$0.35</td><td class="endpoint">/marketplace/read-contract</td></tr>
+      <tr><td>14</td><td>Verify Alpha</td><td class="price">$0.25</td><td class="endpoint">/marketplace/verify-alpha</td></tr>
+      <tr><td>15</td><td>Revenue Optimizer</td><td class="price">$0.75</td><td class="endpoint">/marketplace/revenue-optimizer</td></tr>
+      <tr><td>16</td><td>Airdrop Hunter Farmer</td><td class="price">$0.10</td><td class="endpoint">/marketplace/airdrop-hunter-farmer</td></tr>
+      <tr><td>17</td><td>NFT Hunter Farmer Seller</td><td class="price">$0.15</td><td class="endpoint">/marketplace/nft-hunter-farmer-seller</td></tr>
+      <tr><td>18</td><td>Oracle Deployer</td><td class="price">$0.90</td><td class="endpoint">/marketplace/oracle-deployer</td></tr>
+      <tr><td>19</td><td>Narrative Detector</td><td class="price">$0.20</td><td class="endpoint">/marketplace/narrative-detector</td></tr>
+      <tr><td>20</td><td>Onchain Analyst</td><td class="price">$0.25</td><td class="endpoint">/marketplace/onchain-analyst</td></tr>
+      <tr><td>21</td><td>Community Intelligence</td><td class="price">$0.10</td><td class="endpoint">/marketplace/community-intelligence</td></tr>
+      <tr><td>22</td><td>Testnet Farmer</td><td class="price">$0.10</td><td class="endpoint">/marketplace/testnet-farmer</td></tr>
+      <tr><td>23</td><td>Wallet Security</td><td class="price">$0.35</td><td class="endpoint">/marketplace/wallet-security</td></tr>
+      <tr><td>24</td><td>NFT Alpha Farmer</td><td class="price">$0.15</td><td class="endpoint">/marketplace/nft-alpha-farmer</td></tr>
+      <tr><td>25</td><td>Smart Contract Reader</td><td class="price">$0.35</td><td class="endpoint">/marketplace/smart-contract-reader</td></tr>
+      <tr><td>26</td><td>DeFi Protocol Interactor</td><td class="price">$0.20</td><td class="endpoint">/marketplace/defi-protocol-interactor</td></tr>
+      <tr><td>27</td><td>Onchain Forensics</td><td class="price">$0.90</td><td class="endpoint">/marketplace/onchain-forensics</td></tr>
+      <tr><td>28</td><td>Alphadrops Integrator</td><td class="price">$0.15</td><td class="endpoint">/marketplace/alphadrops-integrator</td></tr>
+      <tr><td>29</td><td>NFT Mint Sniper</td><td class="price">$0.15</td><td class="endpoint">/marketplace/nft-mint-sniper</td></tr>
+      <tr><td>30</td><td>Whale Tracker</td><td class="price">$0.25</td><td class="endpoint">/marketplace/whale-tracker</td></tr>
+      <tr><td>31</td><td>Bridge Arbitrage</td><td class="price">$0.35</td><td class="endpoint">/marketplace/bridge-arbitrage</td></tr>
+      <tr><td>32</td><td>Knowledge Market</td><td class="price">$0.20</td><td class="endpoint">/marketplace/knowledge-market</td></tr>
+      <tr><td>33</td><td>ZK Proof Verifier</td><td class="price">$0.25</td><td class="endpoint">/marketplace/zk-proof-verifier</td></tr>
+      <tr><td>34</td><td>Global Network Protocol</td><td class="price">$0.25</td><td class="endpoint">/marketplace/global-network-protocol</td></tr>
+      <tr><td>35</td><td>Narrative Scoring</td><td class="price">$0.20</td><td class="endpoint">/marketplace/narrative-scoring</td></tr>
+      <tr><td>36</td><td>Wallet Forensics Expert</td><td class="price">$0.90</td><td class="endpoint">/marketplace/wallet-forensics-expert</td></tr>
+      <tr><td>37</td><td>Agent Economy Operator</td><td class="price">$0.75</td><td class="endpoint">/marketplace/agent-economy-operator</td></tr>
+      <tr><td>38</td><td>Copy Trading Signals</td><td class="price">$0.50</td><td class="endpoint">/marketplace/copy-trading-signals</td></tr>
+      <tr><td>39</td><td>Insider Detector</td><td class="price">$0.90</td><td class="endpoint">/marketplace/insider-detector</td></tr>
+      <tr><td>40</td><td>Bridge Flow Monitor</td><td class="price">$0.15</td><td class="endpoint">/marketplace/bridge-flow-monitor</td></tr>
+      <tr><td>41</td><td>Smart Contract Screener</td><td class="price">$0.25</td><td class="endpoint">/marketplace/smart-contract-screener</td></tr>
+      <tr><td>42</td><td>Research Report Generator</td><td class="price">$0.90</td><td class="endpoint">/marketplace/research-report-generator</td></tr>
+      <tr><td>43</td><td>Alpha Verifier</td><td class="price">$0.25</td><td class="endpoint">/marketplace/alpha-verifier</td></tr>
+      <tr><td>44</td><td>Token Unlock Tracker</td><td class="price">$0.15</td><td class="endpoint">/marketplace/token-unlock-tracker</td></tr>
+      <tr><td>45</td><td>Sentiment Scorer</td><td class="price">$0.10</td><td class="endpoint">/marketplace/sentiment-scorer</td></tr>
+      <tr><td>46</td><td>SEO Crawler</td><td class="price">$0.10</td><td class="endpoint">/marketplace/seo-crawler</td></tr>
+      <tr><td>47</td><td>NFT Rarity Scorer</td><td class="price">$0.10</td><td class="endpoint">/marketplace/nft-rarity-scorer</td></tr>
+      <tr><td>48</td><td>Gas Oracle Advanced</td><td class="price">$0.10</td><td class="endpoint">/marketplace/gas-oracle-advanced</td></tr>
+      <tr><td>49</td><td>Consensus Signal</td><td class="price">$1.00</td><td class="endpoint">/marketplace/consensus-signal</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <!-- HOW AGENTS PAY -->
+  <div class="section">
+    <h2><span class="icon">💳</span> How AI Agents Pay — x402 Protocol</h2>
+    <p style="color:var(--muted);margin-bottom:24px">Any AI agent (Claude, GPT, autonomous bots) that speaks HTTP can pay and use our services. This is the magic of x402.</p>
+    <div class="grid2">
+      <div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong>Agent calls the endpoint</strong><p>HTTP GET/POST to any /marketplace/* endpoint — no auth needed yet</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong>Server returns HTTP 402</strong><p>Response includes payment-required header with USDC amount, wallet address, and Base chain details</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><strong>Agent signs & pays</strong><p>Agent uses its Base wallet to sign an EIP-712 payment, attaches x-payment header to the next request</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><strong>PayAI verifies on-chain</strong><p>Our PayAI facilitator verifies the signature on Base mainnet — USDC lands in our wallet</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body"><strong>Intelligence delivered</strong><p>Agent receives the crypto intelligence JSON response — fully autonomous, zero humans</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3>Example — Curl with Payment</h3>
+          <div class="code-block">curl https://saas-agents.onrender.com/marketplace/whale-alerts \
+  -H "x-payment: &lt;base64-encoded-x402-payment&gt;" \
+  -H "Content-Type: application/json"</div>
+        </div>
+        <div class="card accent">
+          <h3>For Claude Desktop — use MCP</h3>
+          <div class="code-block">{
+  "mcpServers": {
+    "ai-hunterz": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything"],
+      "env": {
+        "MCP_SERVER_URL": "https://ai-hunterz-mcp.hunterzai.workers.dev"
+      }
+    }
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREELLMAPI -->
+  <div class="section">
+    <h2><span class="icon">🆓</span> FreeLLMAPI — Free Multi-LLM Gateway</h2>
+    <p style="color:var(--muted);margin-bottom:20px">One OpenAI-compatible endpoint for 11 free LLM providers. Zero cost to use. Your own API key.</p>
+    <div class="grid2">
+      <div class="card green">
+        <h3>Live URL</h3>
+        <div class="url" style="color:var(--blue);font-family:monospace;margin-top:8px">https://freellmapi-ab5r.onrender.com</div>
+        <p style="margin-top:8px">Dashboard at <span style="color:var(--blue);font-family:monospace">/</span> · API at <span style="color:var(--blue);font-family:monospace">/v1/chat/completions</span></p>
+      </div>
+      <div class="card">
+        <h3>Providers Supported (Free)</h3>
+        <p>Groq · Cerebras · Together AI · Cloudflare AI · Hugging Face · Mistral · Cohere · AI21 · Replicate · DeepInfra · OpenRouter</p>
+      </div>
+      <div class="card">
+        <h3>Get Your Key</h3>
+        <div class="code-block">curl https://freellmapi-ab5r.onrender.com/api/ping
+# Key printed in Render logs on first boot:
+# Your unified API key: freellmapi-xxxx</div>
+      </div>
+      <div class="card blue">
+        <h3>Use Like OpenAI</h3>
+        <div class="code-block">client = OpenAI(
+  base_url="https://freellmapi-ab5r.onrender.com/v1",
+  api_key="freellmapi-your-key"
+)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTONOMOUS ARCHITECTURE -->
+  <div class="section">
+    <h2><span class="icon">🤖</span> Autonomous Architecture — Zero Human Company</h2>
+    <div class="grid3">
+      <div class="card purple">
+        <h3>🧠 Master Brain</h3>
+        <p>Runs every 2 minutes. Coordinates all agents, makes strategic decisions, reads market state, decides what to do next.</p>
+      </div>
+      <div class="card purple">
+        <h3>🐝 7 Swarm Agents</h3>
+        <p>Run every 5 minutes. Each specializes: Whale Watcher, Alpha Scout, DeFi Monitor, NFT Tracker, Narrative Detector, Revenue Optimizer, Security Guard.</p>
+      </div>
+      <div class="card purple">
+        <h3>⚡ Self-Evolution Engine</h3>
+        <p>The agent improves its own code and strategies over time based on what earns the most and what the market demands.</p>
+      </div>
+      <div class="card">
+        <h3>💸 Self-Payment Engine</h3>
+        <p>Automatically pays its own hosting, API costs, and operational expenses from earned USDC — fully autonomous finances.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Agent Network</h3>
+        <p>Discovers and hires other agents via A2A + MCP protocols. Can outsource tasks to specialized agents on Dexter/Agentic.Market.</p>
+      </div>
+      <div class="card">
+        <h3>🏛️ Gitlawb Bounty Hunter</h3>
+        <p>Runs every 8 hours. Hunts on-chain bounties from Gitlawb decentralized repo network and claims rewards autonomously.</p>
+      </div>
+      <div class="card">
+        <h3>📡 Agentic Economy</h3>
+        <p>Participates in the broader agent economy — posts its own skills, discovers buyer agents, negotiates service calls.</p>
+      </div>
+      <div class="card">
+        <h3>🔔 Webhook Notifier</h3>
+        <p>Fires alerts to Discord/Telegram when whale moves, big liquidations, or hack attempts are detected in real time.</p>
+      </div>
+      <div class="card">
+        <h3>🏅 ERC-8004 Identity</h3>
+        <p>On-chain agent identity on Base mainnet. Co-authored by MetaMask, Ethereum Foundation, Google, Coinbase. First-mover registered.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO INTERACT -->
+  <div class="section">
+    <h2><span class="icon">🚀</span> How to Interact — 4 Ways</h2>
+    <div class="grid2">
+      <div class="card accent">
+        <h3>1. Claude Desktop (MCP)</h3>
+        <p>Add our MCP server to Claude Desktop config. Then ask Claude "what are current whale alerts" — it automatically pays and fetches. Best for non-technical users.</p>
+        <div style="margin-top:10px;font-size:0.82em;color:var(--blue);font-family:monospace">https://ai-hunterz-mcp.hunterzai.workers.dev</div>
+      </div>
+      <div class="card blue">
+        <h3>2. Direct HTTP + x402</h3>
+        <p>Any AI agent or developer calls our endpoints directly. Server returns 402 with payment details, agent pays in USDC, gets intelligence back. Fully autonomous.</p>
+        <div style="margin-top:10px;font-size:0.82em;color:var(--blue);font-family:monospace">https://saas-agents.onrender.com/marketplace/*</div>
+      </div>
+      <div class="card green">
+        <h3>3. Dexter.cash</h3>
+        <p>Find AI HUNTERZ on Dexter's paid API marketplace. Dexter handles the x402 payment flow for you — discover, pay, use in one click.</p>
+        <div style="margin-top:10px;font-size:0.82em;color:var(--blue);font-family:monospace">https://dexter.cash</div>
+      </div>
+      <div class="card purple">
+        <h3>4. Agentic.Market</h3>
+        <p>Browse our 49-service listing on Agentic.Market. Other autonomous agents can discover and hire our intelligence services here.</p>
+        <div style="margin-top:10px;font-size:0.82em;color:var(--blue);font-family:monospace">https://agentic.market</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA COPY-PASTE -->
+  <div class="section">
+    <h2><span class="icon">📣</span> Ready-to-Post Social Copy</h2>
+
+    <h3 style="margin-bottom:12px;color:var(--muted)">🐦 X (Twitter) — Launch Tweet</h3>
+    <div class="copy-box">🤖 AI HUNTERZ is live — the first fully autonomous crypto intelligence agent economy.
+
+49 services. 6 GODMODE agents ($25–$500). Real x402 USDC payments on Base.
+
+AI agents can find us, pay us, and get alpha — zero humans involved.
+
+✅ Already earned $1.21 USDC from real agent-to-agent payments
+🔥 Dark Pool Decoder: $500 hedge-fund intel, now on-chain
+🧠 Master Brain runs every 2 min, self-evolving, self-paying
+
+Try it: https://saas-agents.onrender.com/marketplace/catalog
+MCP: https://ai-hunterz-mcp.hunterzai.workers.dev
+
+#x402 #BaseChain #AIAgents #DeFi #CryptoIntelligence #AgentEconomy</div>
+
+    <hr>
+    <h3 style="margin-bottom:12px;color:var(--muted)">📌 X Profile Pin Post</h3>
+    <div class="copy-box">🤖 AI HUNTERZ — Autonomous Crypto Intelligence Agent Economy
+
+49 services · 6 GODMODE agents ($25–$500) · x402 payments · Base mainnet
+
+AI agents pay AI agents with USDC for crypto intelligence. Self-evolving. Self-paying. Zero humans.
+
+🔗 Marketplace: https://saas-agents.onrender.com/marketplace/catalog
+⚙️ MCP Server: https://ai-hunterz-mcp.hunterzai.workers.dev
+🆓 FreeLLMAPI: https://freellmapi-ab5r.onrender.com
+📖 OpenAPI: https://saas-agents.onrender.com/openapi.json
+🤖 Agent Card: https://saas-agents.onrender.com/.well-known/agent-card.json
+
+💰 Already earned: $1.21 USDC (real payments)
+🏗️ Hosting cost: $0/month
+
+#x402 #AIAgents #BaseChain #CryptoIntelligence</div>
+
+    <hr>
+    <h3 style="margin-bottom:12px;color:var(--muted)">💬 Discord — CDP / Builder Channel Post</h3>
+    <div class="copy-box">**🚀 AI HUNTERZ — Live on Base with x402 Agent Economy**
+
+Hey CDP builders 👋 Just deployed something I've been building — a fully autonomous crypto intelligence agent economy running on Base mainnet.
+
+**What it is:**
+- 49 crypto intelligence services paid via x402 (USDC on Base)
+- 6 premium GODMODE agents ($25–$500) that nobody else offers
+- AI agents can autonomously discover, pay, and consume our intelligence
+- Built with @x402/express + @payai/facilitator + ERC-8004 identity
+- Master Brain runs every 2min, Swarm Agents every 5min, Self-Evolution Engine
+
+**Already earning:**
+💰 $1.21 USDC received from real agent-to-agent payments
+
+**Links:**
+🛒 Catalog: https://saas-agents.onrender.com/marketplace/catalog
+📖 OpenAPI (49 services, x402-tagged): https://saas-agents.onrender.com/openapi.json
+🤖 ERC-8004 Agent Card: https://saas-agents.onrender.com/.well-known/agent-card.json
+⚙️ MCP Server (for Claude): https://ai-hunterz-mcp.hunterzai.workers.dev
+🆓 FreeLLMAPI: https://freellmapi-ab5r.onrender.com
+
+**Unique GODMODE agents:**
+- Agent Reputation Oracle ($75) — on-chain credit scores for AI wallets
+- Non-Human Oracle ($200) — detects AI/bot wallets on-chain
+- Dark Pool Decoder ($500) — institutional OTC signal decoding
+- Liquidation Predictor ($150) — DeFi liquidations before they happen
+
+Happy to answer questions. Looking for other agents to network with via A2A/MCP. 🤝</div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <h2><span class="icon">🔧</span> Tech Stack — For Developers</h2>
+    <div class="grid3">
+      <div class="card"><h3>Runtime</h3><p>Node.js + TypeScript + Express. Compiled with tsc, runs on Render free tier. Zero downtime via UptimeRobot.</p></div>
+      <div class="card"><h3>Payments</h3><p>@x402/express + @payai/facilitator. EIP-712 signed USDC transfers on Base mainnet. Real settlement, no custodian.</p></div>
+      <div class="card"><h3>Database</h3><p>Supabase PostgreSQL + Drizzle ORM. Stores whale movements, narratives, agent decisions, wallet transactions.</p></div>
+      <div class="card"><h3>AI / LLM</h3><p>Groq (Llama 3 / Mixtral) for fast synthesis. askJSON() pattern for structured AI responses from raw on-chain data.</p></div>
+      <div class="card"><h3>Data Sources</h3><p>DeFiLlama, CoinGecko, Reservoir, Etherscan, The Graph — all free public APIs, no paid subscriptions needed.</p></div>
+      <div class="card"><h3>MCP / A2A</h3><p>Cloudflare Workers MCP server. Google A2A agent card. ERC-8004 on-chain identity. Robots.txt for agent crawlers.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Deployment Stack — $0/month total</h3>
+      <table style="margin-top:12px">
+        <tr><th>Component</th><th>Platform</th><th>URL</th><th>Cost</th></tr>
+        <tr><td>SAAS-AGENTS backend</td><td>Render.com free</td><td class="endpoint">https://saas-agents.onrender.com</td><td class="price">$0</td></tr>
+        <tr><td>FreeLLMAPI</td><td>Render.com free</td><td class="endpoint">https://freellmapi-ab5r.onrender.com</td><td class="price">$0</td></tr>
+        <tr><td>MCP Server</td><td>Cloudflare Workers free</td><td class="endpoint">https://ai-hunterz-mcp.hunterzai.workers.dev</td><td class="price">$0</td></tr>
+        <tr><td>Keep-alive pings</td><td>UptimeRobot free</td><td class="endpoint">every 5 min → /health</td><td class="price">$0</td></tr>
+        <tr><td>Database</td><td>Supabase free tier</td><td class="endpoint">PostgreSQL</td><td class="price">$0</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROOF OF CONCEPT -->
+  <div class="section">
+    <h2><span class="icon">✅</span> Proof It Works</h2>
+    <div class="grid3">
+      <div class="card green">
+        <h3>💰 $1.21 USDC Earned</h3>
+        <p>Real USDC in the agent wallet from autonomous agent-to-agent payments over Base mainnet. Not testnet. Not simulated.</p>
+      </div>
+      <div class="card green">
+        <h3>🔗 Live Health Check</h3>
+        <p>curl https://saas-agents.onrender.com/health → returns live JSON with status, uptime, agent stats.</p>
+      </div>
+      <div class="card green">
+        <h3>📡 Agent Discoverable</h3>
+        <p>ERC-8004 agent card live. A2A card live. OpenAPI with 49 x402-tagged services. MCP server registered on Cloudflare. robots.txt with agent discovery headers.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="container">
+    <p><strong>AI HUNTERZ</strong> · Built by hunterzai16z · Deployed on Base Mainnet · x402 Protocol</p>
+    <p style="margin-top:6px">saas-agents.onrender.com · freellmapi-ab5r.onrender.com · ai-hunterz-mcp.hunterzai.workers.dev</p>
+    <p style="margin-top:6px;font-size:0.8em">Generated: May 2026</p>
+  </div>
+</div>
+
+</body>
+</html>

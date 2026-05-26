@@ -16,7 +16,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import axios from 'axios';
 
-const BASE_URL = 'https://saas-agents-production.up.railway.app';
+const BASE_URL = 'https://saas-agents.onrender.com';
 
 // All AI HUNTERZ tools
 const TOOLS = [
