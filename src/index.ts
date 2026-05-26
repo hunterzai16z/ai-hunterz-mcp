@@ -300,6 +300,21 @@ export default {
       return new Response(null, { status: 204, headers: CORS });
     }
 
+    // Smithery server card — skips live scanning
+    if (request.method === 'GET' && url.pathname === '/.well-known/mcp/server-card.json') {
+      return jsonResponse({
+        name: 'ai-hunterz',
+        version: '1.0.0',
+        description: '9 autonomous crypto intelligence tools via x402 micropayments on Base. Whale alerts, GODMODE agents ($25-$500), DeFi yields, narrative detection and more.',
+        tools: TOOLS,
+        capabilities: { tools: {} },
+        protocolVersion: '2024-11-05',
+        contact: { email: 'hunterzai16z@gmail.com', url: 'https://saas-agents.onrender.com' },
+        license: 'Proprietary',
+        tags: ['crypto', 'defi', 'whale', 'x402', 'base', 'usdc', 'intelligence', 'agents'],
+      });
+    }
+
     // Health check / server info (GET /)
     if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '')) {
       return jsonResponse({
